@@ -1,0 +1,34 @@
+{
+  "root": ".",
+  "seed": 42,
+  "objects": [
+    {"name": "gripper", "mesh_npz": "experiments/shuffle_keyframe13/combination/hat_meshes.npz", "vertices_key": "gripper_vertices", "faces_key": "gripper_faces"},
+    {"name": "held_cards", "mesh_npz": "experiments/shuffle_keyframe13/combination/hat_meshes.npz", "vertices_key": "held_cards_vertices", "faces_key": "held_cards_faces"},
+    {"name": "base_cards", "mesh_npz": "experiments/shuffle_keyframe13/combination/hat_meshes.npz", "vertices_key": "base_cards_vertices", "faces_key": "base_cards_faces"}
+  ],
+  "fixed_objects": ["gripper"],
+  "contacts": [
+    {"a": "gripper", "b": "held_cards", "target": 0.0, "tolerance": 0.01, "samples": 500}
+  ],
+  "max_contact_overlap_pairs": 0,
+  "image": {
+    "size": [640, 480],
+    "fov_deg": 49.1,
+    "target_masks": {
+      "gripper": "experiments/shuffle_keyframe13/gripper/mask.png",
+      "held_cards": "experiments/shuffle_keyframe13/held_cards/mask.png",
+      "base_cards": "experiments/shuffle_keyframe13/base_cards/mask.png"
+    }
+  },
+  "image_weight": 200000,
+  "min_mean_bbox_iou": 0.75,
+  "max_mean_center_error": 0.03,
+  "optimization_samples": 1500,
+  "validation_samples": 5000,
+  "max_penetration_over_D": 0.001,
+  "bounds": {"translation_diagonal": 0.5, "rotation_degrees": 45, "scale": [0.5, 1.5]},
+  "levels": 2,
+  "sweeps": 1,
+  "max_mean_bbox_iou_drop": 0.02,
+  "output_dir": "experiments/shuffle_keyframe13/combination/generic_joint_v5"
+}

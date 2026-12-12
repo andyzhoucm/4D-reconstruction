@@ -1,0 +1,307 @@
+{
+  "accepted": false,
+  "initial_dense": {
+    "pairs": {
+      "gripper__held_cards": {
+        "triangle_overlap_pairs": 2972,
+        "collision_hard_pair": true,
+        "contact_pair": true,
+        "sample_max_depth_over_D": 0.0,
+        "sample_count": 0
+      },
+      "gripper__base_cards": {
+        "triangle_overlap_pairs": 3452,
+        "collision_hard_pair": true,
+        "contact_pair": false,
+        "sample_max_depth_over_D": 0.0,
+        "sample_count": 0
+      },
+      "held_cards__base_cards": {
+        "triangle_overlap_pairs": 0,
+        "collision_hard_pair": true,
+        "contact_pair": false,
+        "sample_max_depth_over_D": 0.0,
+        "sample_count": 0
+      }
+    },
+    "triangle_overlap_pairs": 6424,
+    "max_sample_depth_over_D": 0.0,
+    "mean_sample_depth_over_D": 0.0
+  },
+  "final_dense": {
+    "pairs": {
+      "gripper__held_cards": {
+        "triangle_overlap_pairs": 262,
+        "collision_hard_pair": true,
+        "contact_pair": true,
+        "sample_max_depth_over_D": 0.0,
+        "sample_count": 0
+      },
+      "gripper__base_cards": {
+        "triangle_overlap_pairs": 0,
+        "collision_hard_pair": true,
+        "contact_pair": false,
+        "sample_max_depth_over_D": 0.0,
+        "sample_count": 0
+      },
+      "held_cards__base_cards": {
+        "triangle_overlap_pairs": 0,
+        "collision_hard_pair": true,
+        "contact_pair": false,
+        "sample_max_depth_over_D": 0.0,
+        "sample_count": 0
+      }
+    },
+    "triangle_overlap_pairs": 262,
+    "max_sample_depth_over_D": 0.0,
+    "mean_sample_depth_over_D": 0.0
+  },
+  "initial_image": {
+    "enabled": true,
+    "objects": {
+      "held_cards": {
+        "bbox": [
+          188.9450185418771,
+          302.0737151159782,
+          341.1565427281389,
+          392.0411790314721
+        ],
+        "target_bbox": [
+          194.0,
+          291.0,
+          341.0,
+          397.0
+        ],
+        "bbox_iou": 0.823956530792161,
+        "center_error": 0.006121064206310792,
+        "area_log_error": 0.12915242802393148
+      },
+      "base_cards": {
+        "bbox": [
+          128.82691886550893,
+          356.81774362360824,
+          279.4579979634043,
+          445.2622053374999
+        ],
+        "target_bbox": [
+          114.0,
+          351.0,
+          306.0,
+          444.0
+        ],
+        "bbox_iou": 0.7277105552891645,
+        "center_error": 0.010693964230820998,
+        "area_log_error": 0.2928863988286615
+      }
+    },
+    "mean_bbox_iou": 0.7758335430406628,
+    "mean_center_error": 0.008407514218565896,
+    "mean_area_log_error": 0.2110194134262965
+  },
+  "final_image": {
+    "enabled": true,
+    "objects": {
+      "held_cards": {
+        "bbox": [
+          196.57368766917537,
+          291.3504700899199,
+          340.47620354526066,
+          397.36170326506556
+        ],
+        "target_bbox": [
+          194.0,
+          291.0,
+          341.0,
+          397.0
+        ],
+        "bbox_iou": 0.9724436819387154,
+        "center_error": 0.0016953745809797434,
+        "area_log_error": 0.021190521799571916
+      },
+      "base_cards": {
+        "bbox": [
+          135.76820057676056,
+          357.2150042467484,
+          295.23097499932777,
+          462.0452524957726
+        ],
+        "target_bbox": [
+          114.0,
+          351.0,
+          306.0,
+          444.0
+        ],
+        "bbox_iou": 0.6674678891052807,
+        "center_error": 0.0208103344489489,
+        "area_log_error": 0.06594200082365918
+      }
+    },
+    "mean_bbox_iou": 0.8199557855219981,
+    "mean_center_error": 0.01125285451496432,
+    "mean_area_log_error": 0.04356626131161555
+  },
+  "initial_params": {
+    "held_cards": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "base_cards": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "transforms": {
+    "held_cards": {
+      "rotation_column": [
+        [
+          0.9829385280609131,
+          0.13831180334091187,
+          0.12125035375356674
+        ],
+        [
+          -0.12125035375356674,
+          0.9829385280609131,
+          -0.13831180334091187
+        ],
+        [
+          -0.13831180334091187,
+          0.12125035375356674,
+          0.9829385280609131
+        ]
+      ],
+      "translation": [
+        -0.3868645166517812,
+        0.36735575226220885,
+        0.12227932146827042
+      ],
+      "uniform_scale": 0.9277434863285529
+    },
+    "base_cards": {
+      "rotation_column": [
+        [
+          0.9829168319702148,
+          0.1272648125886917,
+          -0.13295920193195343
+        ],
+        [
+          -0.13295920193195343,
+          0.9905093312263489,
+          -0.03482908755540848
+        ],
+        [
+          0.1272648125886917,
+          0.05191224440932274,
+          0.9905093312263489
+        ]
+      ],
+      "translation": [
+        0.3318807692179435,
+        0.07477742506300517,
+        0.07141043806142328
+      ],
+      "uniform_scale": 0.9753099120283326
+    },
+    "gripper": {
+      "rotation_column": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "uniform_scale": 1.0
+    }
+  },
+  "trace": [
+    {
+      "level": 0,
+      "sweep": 0,
+      "loss": 19106810.336435087,
+      "params": {
+        "held_cards": [
+          0.037301400924364514,
+          0.0,
+          -0.037301400924364514,
+          0.08726646259971647,
+          0.08726646259971647,
+          -0.08726646259971647,
+          -0.05
+        ],
+        "base_cards": [
+          0.037301400924364514,
+          0.0,
+          -0.037301400924364514,
+          0.0,
+          -0.08726646259971647,
+          -0.08726646259971647,
+          -0.05
+        ]
+      }
+    },
+    {
+      "level": 1,
+      "sweep": 0,
+      "loss": 2737492.6860199827,
+      "params": {
+        "held_cards": [
+          0.018650700462182257,
+          -0.018650700462182257,
+          -0.05595210138654677,
+          0.1308996938995747,
+          0.1308996938995747,
+          -0.1308996938995747,
+          -0.07500000000000001
+        ],
+        "base_cards": [
+          0.05595210138654677,
+          0.018650700462182257,
+          -0.05595210138654677,
+          0.04363323129985824,
+          -0.1308996938995747,
+          -0.1308996938995747,
+          -0.025
+        ]
+      }
+    }
+  ],
+  "fixed_objects": [
+    "gripper"
+  ],
+  "moving_objects": [
+    "held_cards",
+    "base_cards"
+  ],
+  "hard_acceptance": {
+    "triangle_overlap_pairs": 0,
+    "max_penetration_over_D": 0.001,
+    "min_mean_bbox_iou": 0.75,
+    "max_mean_bbox_iou_drop": 0.02
+  },
+  "loss": "joint HAT 2D projected-box + Blender collision for every pair + contact + temporal prior",
+  "limitations": "Contact is not permission for arbitrary penetration; default maximum contact overlap is zero. This is geometric collision/pose fitting, not a force, friction, or dynamics simulation."
+}
