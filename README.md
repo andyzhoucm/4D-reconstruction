@@ -1,4 +1,10 @@
-# 4D reconstruction · 单帧 7DoF 重组
+# 4D reconstruction
+
+**[Agent4D 中文运行手册与服务器 Codex 任务](docs/agent4d.md)** · [配置](agent/config.json) · [控制器](agent/controller.py)
+
+在仓库根目录执行 `python -m pip install -r requirements-agent.txt`，再运行 `python -m agent demo --out runs/demo01`。该命令只跑合成工具回放。真实数据从 `select`、`rank`、`run` 分阶段接入。模型权重和跟踪 mask 需另外准备。
+
+## V6 单帧 7DoF 重组
 
 V6 接收已在同一相机坐标系中的 HAT4D / SAM3D 网格和每个对象的可见 mask。
 固定参考物体，对其余物体联合优化平移、轴角旋转和对数尺度。仓库不包含上游分割、单物体重建、HAT 原始训练目标或视频跟踪。

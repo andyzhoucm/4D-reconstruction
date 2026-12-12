@@ -1,0 +1,11 @@
+[
+  {
+    "id": 13,
+    "rgb": "experiments/shuffle_keyframe13/source_rgb.png",
+    "masks": {
+      "gripper": "experiments/shuffle_keyframe13/gripper/mask.png",
+      "held_cards": "experiments/shuffle_keyframe13/held_cards/mask.png",
+      "base_cards": "experiments/shuffle_keyframe13/base_cards/mask.png"
+    }
+  }
+]

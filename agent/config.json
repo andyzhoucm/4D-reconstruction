@@ -1,0 +1,59 @@
+{
+  "objects": [
+    "gripper",
+    "held_cards",
+    "base_cards"
+  ],
+  "template": "experiments/shuffle_keyframe13/sim3_gpu.json",
+  "sam_repo": "/root/projects/sam-3d-objects",
+  "pipeline": "/root/projects/sam-3d-objects/checkpoints/hf/pipeline.yaml",
+  "l4_repo": "/root/projects/L4GM-official",
+  "weights": "/root/projects/L4GM-official/pretrained/recon.safetensors",
+  "commands": {
+    "sam": [
+      "conda",
+      "run",
+      "--no-capture-output",
+      "-n",
+      "sam3d-objects",
+      "python"
+    ],
+    "sim3": [
+      "conda",
+      "run",
+      "--no-capture-output",
+      "-n",
+      "sim3",
+      "python"
+    ],
+    "blender": [
+      "blender"
+    ],
+    "l4gm": [
+      "conda",
+      "run",
+      "--no-capture-output",
+      "-n",
+      "l4gm",
+      "python"
+    ]
+  },
+  "radius": 24,
+  "top_k": 2,
+  "seeds": [
+    0,
+    1
+  ],
+  "semantic_weight": 0.5,
+  "span": 15,
+  "min_iou": 0.65,
+  "max_align_attempts": 3,
+  "budget": {
+    "sam": 15,
+    "align": 10,
+    "l4gm": 20
+  },
+  "max_candidates": 90,
+  "max_api_calls": 60,
+  "timeout": 1800
+}
