@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.env
+/secrets/
+/runs/
+/checkpoints/
+/agent4d_data/
+/agent4d_results/
+*.ckpt
+*.safetensors
+*.part
+*.log
+*.pem
+*.key

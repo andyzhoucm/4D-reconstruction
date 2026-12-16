@@ -38,6 +38,8 @@ def main():
     opt = deepcopy(config_defaults["big"])
     opt.num_frames = 16
     opt.batch_size = 1
+    # Official checkpoints exclude LPIPS, which is only used by the training loss.
+    opt.lambda_lpips = 0
     net = LGM(opt)
     missing,unexpected = net.load_state_dict(load_file(job["weights"]),strict=False)
     if any(x in dict(net.named_parameters()) for x in missing):

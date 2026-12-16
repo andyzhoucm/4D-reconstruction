@@ -1,5 +1,7 @@
 # 4D reconstruction
 
+**[GPU 服务器部署与排错](docs/server.md)** · [CV 与多模态语言 Agent 交接](docs/handoff.md)
+
 **[Agent4D 中文运行手册与服务器 Codex 任务](docs/agent4d.md)** · [配置](agent/config.json) · [控制器](agent/controller.py)
 
 在仓库根目录执行 `python -m pip install -r requirements-agent.txt`，再运行 `python -m agent demo --out runs/demo01`。该命令只跑合成工具回放。真实数据从 `select`、`rank`、`run` 分阶段接入。模型权重和跟踪 mask 需另外准备。

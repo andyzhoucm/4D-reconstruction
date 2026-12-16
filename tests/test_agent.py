@@ -70,6 +70,13 @@ class AgentTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"budget"):
                 policy.request({},[])
 
+    def test_dense_cloud_camera_fit(self):
+        from agent.geometry import fit, move
+        # A large nonzero camera offset exposes float32 centroid drift.
+        x = np.random.default_rng(41).normal(0, 0.04, (200000, 3)).astype(np.float32)
+        y = 0.5*x + np.array([0.1, -0.3, 2.7], dtype=np.float32)
+        np.testing.assert_allclose(move(x, fit(x, y)), y, atol=1e-6, rtol=1e-6)
+
     def test_geometry(self):
         from agent.geometry import fit,move,transfer,register
         x = np.random.default_rng(23).normal(size=(200,3))

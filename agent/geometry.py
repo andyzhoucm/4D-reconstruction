@@ -5,6 +5,8 @@ from scipy.spatial.transform import Rotation
 
 
 def fit(x,y):
+    # Center large splat clouds in float64 to avoid accumulated float32 error.
+    x, y = np.asarray(x, dtype=np.float64), np.asarray(y, dtype=np.float64)
     a,b = x-x.mean(0), y-y.mean(0)
     u,s,vt = np.linalg.svd(a.T@b)
     sign = np.sign(np.linalg.det(u@vt))
