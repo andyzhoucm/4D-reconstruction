@@ -34,6 +34,6 @@ def shell(m,z,im,back,th):
  f=np.vstack([q[:,[0,1,2]],q[:,[0,2,3]]])
  a=np.pad(m,1)
  edges=np.vstack([q[~t[m]][:,[j,(j+1)%4]] for j,t in enumerate([a[1:-1,:-2],a[2:,1:-1],a[1:-1,2:],a[:-2,1:-1]])])
- u,b=edges.T;n=len(v);vb=v+[0,0,th];c=color(im);cb=color(back)*.84
+ u,b=edges.T;n=len(v);vb=v.copy();vb[:,2]+=th if np.isscalar(th) else corners(th)/count;c=color(im);cb=color(back)*.84
  walls=np.vstack([np.c_[b,u,u+n],np.c_[b,u+n,b+n]])
  return [(v,f,c),(vb,f[:,::-1],cb),(np.vstack([v,vb]),walls,np.vstack([c,cb]))]
