@@ -10,7 +10,7 @@ cp ../common01/*.{py,inc,cpp} "$base/"
 g++ -O3 -shared -fPIC -std=c++17 "$base/r.cpp" -o "$base/r.so"
 export PYTHONPATH="$base:$(realpath ../../..)"
 py=${ENVS:-/usr/local/miniconda3/envs}/agent4d/bin/python
-"$py" activity.py "$d" >"$d/activity.log"
+"$py" subject.py "$d" >"$d/activity.log"
 mkdir "$d/baseline"
 cp "$d"/{tracks.json,focus.json,decisions.jsonl} "$d/baseline/"
 ln -s "$d/depth" "$d/baseline/depth"
