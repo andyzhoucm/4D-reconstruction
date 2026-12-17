@@ -1,0 +1,135 @@
+[
+  {
+    "sequence": "0058_box_open_16",
+    "dataset": "Lijiaxin0111/MVOIK-4D",
+    "revision": "4cae844c58c61d8ace9a761c4bb4e60f0415b583",
+    "inference": "71a07ec4404307b757c4b386d199432d444db95c",
+    "status": "rejected",
+    "frames_verified": true,
+    "coverage": {
+      "frames": 177,
+      "annotated": 62,
+      "empty": 0,
+      "holes": 0,
+      "foreground": 0.20338116834392655,
+      "baseline_foreground": 0.19518306408898303,
+      "mean_flow_iou": 0.9781445206309771,
+      "baseline": 0.11491228070175438,
+      "projection": 0.11867167919799498,
+      "raw": 0.10388471177944862,
+      "worst_frame": 29,
+      "minimum": 0.005673758865248227,
+      "complete_misses": 0,
+      "below_half": 55
+    },
+    "grid_check": null
+  },
+  {
+    "sequence": "0079_snack_open_1",
+    "dataset": "Lijiaxin0111/MVOIK-4D",
+    "revision": "4cae844c58c61d8ace9a761c4bb4e60f0415b583",
+    "inference": "71a07ec4404307b757c4b386d199432d444db95c",
+    "status": "rejected",
+    "frames_verified": true,
+    "coverage": {
+      "frames": 452,
+      "annotated": 101,
+      "empty": 0,
+      "holes": 0,
+      "foreground": 0.03565887001060103,
+      "baseline_foreground": 0.03538802515440634,
+      "mean_flow_iou": 0.955054142434174,
+      "baseline": 0.008202169520365841,
+      "projection": 0.009660037576659931,
+      "raw": 0.00913272359885143,
+      "worst_frame": 0,
+      "minimum": 0.0,
+      "complete_misses": 38,
+      "below_half": 101
+    },
+    "grid_check": null
+  },
+  {
+    "sequence": "0089_orange_swing_1",
+    "dataset": "Lijiaxin0111/MVOIK-4D",
+    "revision": "4cae844c58c61d8ace9a761c4bb4e60f0415b583",
+    "inference": "71a07ec4404307b757c4b386d199432d444db95c",
+    "status": "rejected",
+    "frames_verified": true,
+    "coverage": {
+      "frames": 215,
+      "annotated": 158,
+      "empty": 0,
+      "holes": 0,
+      "foreground": 0.18091291182170544,
+      "baseline_foreground": 0.18049518531976744,
+      "mean_flow_iou": 0.9503801982032968,
+      "baseline": 0.9199904928441676,
+      "projection": 0.9611310120027843,
+      "raw": 0.9609561482437228,
+      "worst_frame": 198,
+      "minimum": 0.8267148014440433,
+      "complete_misses": 0,
+      "below_half": 0
+    },
+    "grid_check": null
+  },
+  {
+    "sequence": "0054_book_open_2",
+    "dataset": "Lijiaxin0111/MVOIK-4D",
+    "revision": "4cae844c58c61d8ace9a761c4bb4e60f0415b583",
+    "inference": "16cb758235f199793ec6f100113d5c9328a679ce",
+    "status": "rejected",
+    "frames_verified": true,
+    "coverage": {
+      "frames": 357,
+      "annotated": 82,
+      "empty": 0,
+      "holes": 0,
+      "foreground": 0.08894387181956116,
+      "baseline_foreground": 0.06449714781746031,
+      "mean_flow_iou": 0.9686897761172517,
+      "baseline": 0.049491105057287786,
+      "projection": 0.05212297909671972,
+      "raw": 0.050691609005098844,
+      "worst_frame": 44,
+      "minimum": 0.008547008547008548,
+      "complete_misses": 0,
+      "below_half": 79
+    },
+    "grid_check": {
+      "frames": 357,
+      "overlap_frames": 340,
+      "penetrating_frames": 143
+    }
+  },
+  {
+    "sequence": "0084_put_block_in_box_1",
+    "dataset": "Lijiaxin0111/MVOIK-4D",
+    "revision": "4cae844c58c61d8ace9a761c4bb4e60f0415b583",
+    "inference": "16cb758235f199793ec6f100113d5c9328a679ce",
+    "status": "rejected",
+    "frames_verified": true,
+    "coverage": {
+      "frames": 141,
+      "annotated": 125,
+      "empty": 0,
+      "holes": 0,
+      "foreground": 0.24693555610963358,
+      "baseline_foreground": 0.2040698877068558,
+      "mean_flow_iou": 0.9926488794738209,
+      "baseline": 0.1093777497808399,
+      "projection": 0.6343011465403954,
+      "raw": 0.6333570722512882,
+      "worst_frame": 61,
+      "minimum": 0.3302383163107397,
+      "complete_misses": 0,
+      "below_half": 21
+    },
+    "grid_check": {
+      "frames": 141,
+      "overlap_frames": 58,
+      "penetrating_frames": 11
+    }
+  }
+]
