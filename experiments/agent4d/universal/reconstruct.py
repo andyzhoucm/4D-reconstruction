@@ -81,7 +81,10 @@ def render(i):
  data['holes']=holes
  data['occlusion']=masks.sum(0)>1
  np.savez_compressed(d/'maps'/f'{i:04}.npz',**data)
- wf.panel(i,imgs,['Source RGB','Front / shared depth','Oblique A','Oblique B'],'Agent4D / automatic surface tracking / diagnostic')
+ panels=[a.copy() for a in imgs];y,x=meta[i]["pad"];w,h=meta[i]["size"];s=meta[i]["scale"];endx=x+round(w*s);endy=y+round(h*s)
+ for a in panels[:1]:
+  a[:y]=0;a[endy:]=0;a[:,:x]=0;a[:,endx:]=0
+ assert cv2.imwrite(str(d/"render"/f"{i:04}.jpg"),np.vstack([np.hstack(panels[:2]),np.hstack(panels[2:])]),[1,96])
  return dict(frame=i,inferred=int(inferred.sum()),correction=shifts,corner_gap=gap,visible=views,missing=int(holes.sum()),raw=int(raw.any(0).sum()),retained=int(kept.sum()),temporal_iou=agree,objects=[int(m.sum()) for m in masks])
 if __name__=='__main__':
  d,rows=start(sys.argv[1]);grid=np.indices((480,640))[::-1].transpose(1,2,0).astype('f')
@@ -90,6 +93,7 @@ if __name__=='__main__':
  depth_files=sorted((d/'depth').glob('*.npy'))
  assert len(depth_files)==len(rows)
  reference=float(np.median([np.median(np.load(f,mmap_mode='r')[::12,::12]) for f in depth_files]))
+ meta=read(d/"input_hashes.json")
  active=read(d/"activity.json")["keep"]
  roles=list(map(read(d/"subject.json")["roles"].get,map(str,range(len(active)))))
  centers=filtered_centers(read(d/'fusion.json')['centers'])
