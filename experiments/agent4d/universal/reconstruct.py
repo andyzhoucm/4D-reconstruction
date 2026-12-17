@@ -1,3 +1,4 @@
+from completion import complete
 """One class-independent, bidirectional reconstruction pass for all sequences."""
 from layers import *
 from constraints import profile,separate,filtered_centers
@@ -56,6 +57,7 @@ def render(i):
  src=cv2.imread(rows[i]['rgb']);z=np.load(d/'depth'/(Path(rows[i]['rgb']).stem+'.npy'))
  assert np.isfinite(z).all()
  raw,masks,back,votes,agree=estimate(i,src,z)
+ inferred=complete(i,rows,raw,masks,src,z,back,roles,orientable)
  kept=masks.any(0);parts=[];owners=[];objects=[];mesh={}
  for j,m in enumerate(masks):
   if not m.any():continue
@@ -67,8 +69,8 @@ def render(i):
   parts.extend(group);owners.extend([j+1]*3)
   mesh[f'z{j}']=group[2][0][:,2].astype('f')
  np.savez_compressed(d/'mesh'/f'{i:04}.npz',**mesh)
- data=dict(raw=raw,retained=masks,confidence=votes.astype('uint8'),owners=np.array([0]+owners,'uint8'))
- imgs=[src];views={}
+ data=dict(inferred=inferred,raw=raw,retained=masks,confidence=votes.astype('uint8'),owners=np.array([0]+owners,'uint8'))
+ imgs=[cv2.imread(rows[i]["rgb"])];views={}
  for name,angle in [('front',(0,0)),('A',(26,9)),('B',(-28,12)),('reverse',(180,0))]:
   im,ids,dep=raster(parts,angle);im[ids==0]=[81,73,65]
   assert np.array_equal(np.isfinite(dep),ids>0)
@@ -80,7 +82,7 @@ def render(i):
  data['occlusion']=masks.sum(0)>1
  np.savez_compressed(d/'maps'/f'{i:04}.npz',**data)
  wf.panel(i,imgs,['Source RGB','Front / shared depth','Oblique A','Oblique B'],'Agent4D / automatic surface tracking / diagnostic')
- return dict(frame=i,correction=shifts,corner_gap=gap,visible=views,missing=int(holes.sum()),raw=int(raw.any(0).sum()),retained=int(kept.sum()),temporal_iou=agree,objects=[int(m.sum()) for m in masks])
+ return dict(frame=i,inferred=int(inferred.sum()),correction=shifts,corner_gap=gap,visible=views,missing=int(holes.sum()),raw=int(raw.any(0).sum()),retained=int(kept.sum()),temporal_iou=agree,objects=[int(m.sum()) for m in masks])
 if __name__=='__main__':
  d,rows=start(sys.argv[1]);grid=np.indices((480,640))[::-1].transpose(1,2,0).astype('f')
  ellipse=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11))
@@ -89,6 +91,7 @@ if __name__=='__main__':
  assert len(depth_files)==len(rows)
  reference=float(np.median([np.median(np.load(f,mmap_mode='r')[::12,::12]) for f in depth_files]))
  active=read(d/"activity.json")["keep"]
+ roles=list(map(read(d/"subject.json")["roles"].get,map(str,range(len(active)))))
  centers=filtered_centers(read(d/'fusion.json')['centers'])
  (d/'mesh').mkdir()
  write(d/'camera.json',dict(reference=reference,centers=centers.tolist(),working_resolution=[640,480],thickness='silhouette distance'))
