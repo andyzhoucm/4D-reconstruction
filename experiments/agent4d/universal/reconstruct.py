@@ -1,6 +1,6 @@
 """One class-independent, bidirectional reconstruction pass for all sequences."""
 from layers import *
-from scipy.ndimage import distance_transform_edt
+from geometry import surface
 
 def orientable(m):
  # Resolve ambiguous diagonal-only connections without filling real apertures.
@@ -57,9 +57,7 @@ def render(i):
  kept=masks.any(0);parts=[];owners=[];heights=[]
  for j,m in enumerate(masks):
   if not m.any():continue
-  blur=lambda a:cv2.GaussianBlur(a.astype('f'),(13,13),2.2)
-  local=blur(z*m)/np.maximum(.001,blur(m))
-  depth=np.clip((local/reference-1)*640,-150,150)
+  depth=surface(m,z,reference)
   parts.extend(shell(m,depth,src,back,thickness));owners.extend([j+1]*3)
   heights.append(depth[m].astype('f'))
  data=dict(raw=raw,retained=masks,confidence=votes.astype('uint8'),owners=np.array([0]+owners,'uint8'))

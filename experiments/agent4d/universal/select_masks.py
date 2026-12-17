@@ -1,7 +1,7 @@
 """Mask discovery using temporal evidence only, independent of path and class."""
 import torch,sys,numpy as np,json,os
 from pathlib import Path
-from PIL import Image
+from PIL import Image,ImageFilter
 from sam2.build_sam import build_sam2
 from sam2.automatic_mask_generator import SAM2AutomaticMaskGenerator
 d=Path(sys.argv[1]).resolve();rows=json.load(open(d/'tracks.json'));n=len(rows)
@@ -34,13 +34,25 @@ def proposals(t):
   touches=sum([int(x.min()<=2),int(y.min()<=2),int(x.max()>=width-3),int(y.max()>=height-3)])
   density=float(saliency[m].mean());support=float(np.mean(saliency[m]>.2))
   score=(density+.08)*area**.39*candidate['stability_score']*(.5+.5*support)*(.25**touches)
-  options.append((score,density,m))
- chosen=[];total=0
- for score,density,m in sorted(options,key=lambda x:-x[0]):
-  if chosen and score<.18*chosen[0][0]:break
-  if any((m&q).sum()>.30*min(m.sum(),q.sum()) for _,q in chosen):continue
-  if total+m.mean()>.58:continue
-  chosen.append((score,m));total+=m.mean()
+  options.append((score,touches,m))
+ if not options:return []
+ # An interacting assembly may have stationary or briefly exposed parts.
+ # Prefer masks near the anchor and allow nested parts by subtracting overlaps.
+ best,_,anchor=max(options,key=lambda x:x[0])
+ radius=max(2,int(.08*np.sqrt(anchor.sum())))
+ adjacent=np.asarray(Image.fromarray(anchor.astype('uint8')).filter(ImageFilter.MaxFilter(2*radius+1)))>0
+ chosen=[(best,anchor)];claimed=anchor.copy()
+ pool=[]
+ for score,touches,m in options:
+  fresh=m&~claimed
+  if touches or fresh.sum()<.15*m.sum():continue
+  contact=((adjacent&fresh).sum()/fresh.sum())**.5
+  affinity=score+best*contact
+  if affinity>=.18*best:pool.append((affinity,m))
+ for score,m in sorted(pool,key=lambda x:-x[0]):
+  fresh=m&~claimed
+  if fresh.sum()<.15*m.sum() or (claimed|m).mean()>.58:continue
+  chosen.append((score,fresh));claimed|=fresh
   if len(chosen)==4:break
  return chosen
 with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
