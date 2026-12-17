@@ -14,7 +14,7 @@ process(){
  cp -al "$old/rgb" "$old/reference" "$p/"
  cp "$old"/trial/{tracks.json,decisions.jsonl,focus.json,fusion.json,input_hashes.json,features.ready} "$d/"
  for f in flow depth frames runtime baseline;do ln -s "$old/trial/$f" "$d/$f";done
- if test -s "$root/intent/$(basename "$old").txt";then cp "$root/intent/$(basename "$old").txt" "$d/intent.txt";elif test -s "$old/trial/subject.json";then cp "$old/trial/subject.json" "$d/";fi
+ if test -s "$root/intent/$(basename "$old").json";then cp "$root/intent/$(basename "$old").json" "$d/targets.json";elif test -s "$root/intent/$(basename "$old").txt";then cp "$root/intent/$(basename "$old").txt" "$d/intent.txt";elif test -s "$old/trial/subject.json";then cp "$old/trial/subject.json" "$d/";fi
  export PYTHONPATH="$d/runtime:$(realpath ../../..)"
  "$py" subject.py "$d"
  "$py" reconstruct.py "$d"
