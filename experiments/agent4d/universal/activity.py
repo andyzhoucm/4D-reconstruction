@@ -34,7 +34,7 @@ if __name__=='__main__':
     speed=np.array([np.percentile(m[a>max(.0001,.2*s)],85) if np.any(a>max(.0001,.2*s)) else 0 for a,m,s in zip(area,motion,size)])
     print(np.round(np.c_[size,speed,edge],3),flush=True)
     print(np.round(affinity,3),flush=True)
-score=speed*np.sqrt(size)/(1+4*edge)
+    score=speed*np.sqrt(size)/(1+4*edge)
     primary=int(np.argmax(score))
     moving=speed>max(.75,.20*speed[primary])
     moving[primary]=True
