@@ -1,0 +1,219 @@
+{
+  "0057": {
+    "status": "rejected",
+    "frames": 151,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "c881dc3b592827cb04f17e27d24dbbbfa2f59a57c0f4c4fa8da9b1354663e5ec",
+    "compare": "a9c262b9fa571ffaa3ed4cb011f710ae23ae46a7640a9f3a8ca725f7e4e05725",
+    "uncovered": 0
+  },
+  "0080": {
+    "status": "rejected",
+    "frames": 313,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "45a9204fe38021d1e662838ef087f9bec758eb2018b0b4e0f4548dcf38b3b09d",
+    "compare": "92ca05979ee5550a0be7dff592091b83136ed6398abb2eafee20ea1e6985454e",
+    "holes": 0,
+    "min_volume_fraction": 0.9848333032130423,
+    "bvh_hits": 7,
+    "occlusion": [
+      [
+        54,
+        466,
+        1361
+      ],
+      [
+        208,
+        640,
+        844
+      ]
+    ]
+  },
+  "shuffle03": {
+    "status": "rejected",
+    "frames": 217,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "114fd25ab9abe23850e4ea1dc25f2389cbc9037987702cf5bac7efa6e4f17bf0",
+    "compare": "7920bcb5ec712ca836395a057f497e1ceffe415fff096a6d767364c9338cd46b",
+    "uncovered": 0
+  },
+  "cut2/0080": {
+    "status": "rejected",
+    "frames": 313,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "266e424431b1430bf9c523c244702058af38abf429c59c0c992685397e7dfc1d",
+    "compare": "91a49d7a938538c303d1889bac98aece5cb7de68a421128d4d1cd56065605fa4",
+    "holes": 0,
+    "min_volume_fraction": 0.988499922617636,
+    "bvh_hits": 1,
+    "occlusion": [
+      [
+        54,
+        484,
+        1548
+      ],
+      [
+        208,
+        540,
+        777
+      ]
+    ]
+  },
+  "cut3/0080": {
+    "status": "accepted",
+    "frames": 313,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "10946b66740ed10e1f2f3a2fdd3d559c76c94f6fa362cce3fde2046da50681db",
+    "compare": "4f75f31bedf2b68d31548e728f2f61470ac4b18383214a488300189b3e85f35d",
+    "checks": {
+      "bvh": 809,
+      "hits": 0,
+      "swept_intervals": 312,
+      "cut_events": [
+        54,
+        208
+      ],
+      "min_bound": 0.03459999012947085,
+      "min_volume": 0.988499922617636,
+      "visibility_frames": 313
+    },
+    "holes": 0,
+    "min_volume_fraction": 0.988499922617636,
+    "bvh_hits": 0,
+    "occlusion": [
+      [
+        54,
+        484,
+        1548
+      ],
+      [
+        208,
+        540,
+        777
+      ]
+    ]
+  },
+  "multi/0057": {
+    "status": "rejected",
+    "frames": 151,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "2a52df91b99532c06e54a3937691a96a8e7b029b89e9117d5b529e325247de54",
+    "compare": "decd97d12109cb445eecefa75325d1768a86edb9e19579a781dc441830fc2224",
+    "uncovered": 0
+  },
+  "multi/shuffle03": {
+    "status": "rejected",
+    "frames": 217,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "16f32b570a5a08ae1b999971e94c01dacbcfb0f00c3e2e611e17f96bfdacacd7",
+    "compare": "ffd8e494b247662e788245b6ebdcb9d2cc6880d65daa402f210ce22047a64b1f",
+    "uncovered": 0
+  },
+  "recover/0057": {
+    "status": "rejected",
+    "frames": 151,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "b18d63c4aecd3998efd08b5277007031b2c69bb0952e332e0bbc90fe02cfdefc",
+    "compare": "80c380d1b61f29ed008716bfea4af7ff8ccd7d5ab4763c8f1c9e49a1ec1eb3a8",
+    "uncovered": 0
+  },
+  "recover/shuffle03": {
+    "status": "rejected",
+    "frames": 217,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "32bac75cc74191889f0f0c1cbb364fe1e645dfebfab2d394739ad100435bd534",
+    "compare": "f628520f5652aec30e3f8e2379139efcc009a9ca57efb99da8cb538fc904b5c3",
+    "uncovered": 0
+  },
+  "deck/shuffle03": {
+    "status": "rejected",
+    "frames": 217,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "15314c9d90beb89ba1f418ecfa5418ab8a97baff6225ef2420ce427a7d6d2ad1",
+    "compare": "3f3803ee83961abb203d7aec283f76b2557c99a4d4cea6dbc5950ff170aef7b1",
+    "uncovered": 0
+  },
+  "stock/shuffle03": {
+    "status": "rejected",
+    "frames": 217,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "a25565fde8eba2971caf3f1c3b116484c8a9bd3e3e491405f6f235f87b3c32cf",
+    "compare": "46a0c5ab7c6787632c9c191022e709d3a84b71c54c969e86095e3996621deb03",
+    "uncovered": 0
+  },
+  "bag/0057": {
+    "status": "diagnostic",
+    "frames": 151,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "d3021b1b69b0417b3f303a9cd8d795a7c4ed3c0106deb059629b004798db93c9",
+    "compare": "c84a624e3d973a82ba0eaa3988e2821cea954648ef67c056387c8603e2959d6a",
+    "checks": {
+      "scope": "closed visible surface layers, not separate hidden objects",
+      "frames": 151,
+      "intervals": 150,
+      "bvh_hits": 0,
+      "uncovered": 0,
+      "reverse_depth_checks": 151,
+      "median_warp_iou": 0.9824452050320694,
+      "min_iou": 0.8508428860418071,
+      "bag_probes": {
+        "73/383/351": true,
+        "73/360/375": true,
+        "73/268/460": true,
+        "79/445/432": false
+      }
+    },
+    "uncovered": 0
+  },
+  "edges/shuffle03": {
+    "status": "diagnostic",
+    "frames": 217,
+    "fps": 12,
+    "compare_stride": 2,
+    "same_ids": true,
+    "movie": "13ee92acbe44b28b86776a9d33784e8d57aa241e2d421d21a798b2b547f0128d",
+    "compare": "9725751d1eae2538db85bec999ad7027909220c9b5936d69ca29a52574fd78f1",
+    "checks": {
+      "scope": "closed visible surface layers, not separate hidden objects",
+      "frames": 217,
+      "intervals": 216,
+      "bvh_hits": 0,
+      "uncovered": 0,
+      "reverse_depth_checks": 217,
+      "median_warp_iou": 0.9625030564206529,
+      "min_iou": 0.7164468580294803,
+      "grip_separation": 1.119992828369142,
+      "A_voids_not_adjacent_to_gripper": {
+        "22": [],
+        "51": [],
+        "71": [],
+        "133": []
+      }
+    },
+    "uncovered": 0
+  }
+}
