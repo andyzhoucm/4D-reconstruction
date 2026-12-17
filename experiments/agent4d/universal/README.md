@@ -29,3 +29,24 @@ py=$ENVS/agent4d/bin/python
 3. 对照使用相同帧、SAM2 轨迹和深度，重跑 take03 common01 的 tracked 分支。因此两边可能同时漏掉目标。比较用于隔离表面处理差异。视频统一按 12 fps 输出，verification.json 记录同帧检查和全片解码计数。
 4. 官方 can*/NNNNNN.png 的非零 alpha 取并集，仅在非空帧上按像素汇总正视投影覆盖率。它是局部召回率，不衡量误检、身份、遮挡后形状或斜视质量。穴洞计数只针对保留掩码内部。screen.json 检查重叠三角形深度区间，无法排除边界和帧间碰撞。
 5. 自动产出状态为 diagnostic。明显漏物体、穿插或斜视失真应标 rejected。程序没有自动转为 accepted 的路径。
+
+## Multi-anchor experiment
+
+The feature stage now keeps two complementary groups when available and uses
+temporal mask IoU for matching. The activity gate operates only in the candidate
+renderer. The comparison uses all the same pre-gate observations. Motion and
+depth estimates can be unreliable under full occlusion. Inspect activity.json,
+mesh/*.npz and maps/*.npz together. The front and rear corner depths in mesh
+are ordered by the sorted unique XY vertex indices derived in mesh_audit.py.
+
+Run these checks after run.sh from the project root with the environment above.
+
+    (cd "$u" && "$py" -m unittest test_constraints test_invariants)
+    blender -b -t 1 --python-exit-code 1 -P "$u/mesh_audit.py" -- "$case_dir/trial" 0 1
+
+The volume screen and BVH run on individual samples. They cannot verify
+continuous-time contact, correct topology under occlusion, plausible shape
+completion or object identity. The first three sequences used 42ebbe0 and a
+second rendering with 281717c using the same track data. The last sequence used
+only 281717c. No official masks enter prediction. The included metrics list
+both versions. Do not count repeated renders as independent samples.
