@@ -29,7 +29,7 @@ def score(i):
 with Pool(6) as pool:table=np.array(pool.map(score,range(len(rows))))
 ix=table[:,1]>0
 total=table.sum(0)
-report=dict(frames=len(rows),annotated=int(ix.sum()),empty=int((table[:,4]==0).sum()),holes=int(total[7]),foreground=float(table[:,4].mean()/307200),baseline_foreground=float(table[:,5].mean()/307200),mean_flow_iou=float(np.mean([x for r in metrics for x in r['temporal_iou']])))
+report=dict(frames=len(rows),annotated=int(ix.sum()),empty=int((table[:,4]==0).sum()),holes=int(total[7]),foreground=float(table[:,4].mean()/307200),baseline_foreground=float(table[:,5].mean()/307200),mean_flow_iou=float(np.mean([r['temporal_iou'] for r in metrics])))
 if ix.any():
  q=table[ix];rec=q[:,3]/q[:,1]
  report.update(baseline=total[2]/total[1],projection=total[3]/total[1],raw=total[6]/total[1],worst_frame=int(q[rec.argmin(),0]),minimum=float(rec.min()),complete_misses=int((rec==0).sum()),below_half=int((rec<.5).sum()))
