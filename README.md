@@ -1,5 +1,7 @@
 # 4D reconstruction
 
+**[Agent4D Common01 三段完整序列与离线回放](experiments/agent4d/common01/)**
+
 **[GPU 服务器部署与排错](docs/server.md)** · [CV 与多模态语言 Agent 交接](docs/handoff.md)
 
 **[Agent4D 中文运行手册与服务器 Codex 任务](docs/agent4d.md)** · [配置](agent/config.json) · [控制器](agent/controller.py)
