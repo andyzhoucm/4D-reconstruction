@@ -19,7 +19,7 @@ def render(p):
  d=p/'trial';name=names[p.name]
  try:
   stage(p,'rendering')
-  call(p,'bash','render.sh',str(d))
+  if not (d/'verification.json').exists():call(p,'bash','render.sh',str(d))
   read=lambda key:json.loads((d/(key+'.json')).read_text())
   verify=read('verification');n=len(json.loads((p/'source.json').read_text())['files'])
   assert verify['movie']==verify['compare']==n and verify['ids_equal']
@@ -29,11 +29,13 @@ def render(p):
   for i in range(n):
    ok,img=cap.read();assert ok and img.shape[:2]==(960,1280)
   assert not cap.read()[0];cap.release()
-  os.link(video,out/(name+'.mp4'))
+  dest=out/(name+'.mp4')
+  if not dest.exists():os.link(video,dest)
+  elif not dest.samefile(video):raise FileExistsError(dest)
   stage(p,'auditing')
   call(p,py,'collision_screen.py',str(d))
   with ThreadPoolExecutor(4) as processes:
-   list(processes.map(lambda i:call(p,os.environ['BLENDER_BIN'],'-b','-t','1','--python-exit-code','1','-P','mesh_audit.py','--',str(d),str(i),'4'),range(4)))
+   list(processes.map(lambda i:call(p,os.environ['BLENDER_BIN'],'-b','-t','1','--python-exit-code','1','-P',str(code/'mesh_audit.py'),'--',str(d),str(i),'4'),range(4)))
   bvh=sum([read('bvh'+str(j)) for j in range(4)],[])
   assert sorted(x['frame'] for x in bvh)==list(range(n))
   if (any(x['hits'] for x in bvh) or read('screen')['summary']['penetrating_frames'] or
