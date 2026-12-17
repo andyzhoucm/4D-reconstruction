@@ -45,7 +45,7 @@ def proposals(t):
  pool=[]
  for score,touches,m in options:
   fresh=m&~claimed
-  if touches or fresh.sum()<.15*m.sum():continue
+  if (touches and score<.22*best) or fresh.sum()<.15*m.sum():continue
   contact=((adjacent&fresh).sum()/fresh.sum())**.5
   affinity=score+best*contact
   if affinity>=.18*best:pool.append((affinity,m))
@@ -53,18 +53,29 @@ def proposals(t):
   fresh=m&~claimed
   if fresh.sum()<.15*m.sum() or (claimed|m).mean()>.58:continue
   chosen.append((score,fresh));claimed|=fresh
-  if len(chosen)==4:break
+  if len(chosen)==6:break
  return chosen
 with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
  candidates={i:proposals(i) for i in seeds}
 quality={i:sum(a for a,m in masks) for i,masks in candidates.items()}
 seed=max(quality,key=quality.get)
 if not candidates[seed]:raise ValueError('no stable masks')
-paths=[]
-for j,(score,m) in enumerate(candidates[seed]):
- p=d/f'seed_{j}.png';Image.fromarray(m.astype('uint8')*255).save(p);paths.append(str(p))
-for i,row in enumerate(rows):row['masks']={str(j):str(d/f'{i}_{j+1}.png') for j in range(len(paths))}
-(d/'seed.json').write_text(json.dumps(dict(cfg,seed=seed,boxes=paths,out=str(d),frames=rows)))
-(d/'tracks.json').write_text(json.dumps(rows))
+# Choose a complementary view by maximizing unobserved motion and mask support.
+def union(i):return np.logical_or.reduce([m for _,m in candidates[i]])
+selected=[seed]
+remaining=[i for i in seeds if i!=seed and candidates[i]]
+if remaining:
+ anchor=union(seed)
+ def novelty(i):
+  m=union(i)
+  return (np.logical_xor(m,anchor).sum()/max(1,(m|anchor).sum())+.25*abs(i-seed)/n)*quality[i]**.5
+ selected.append(max(remaining,key=novelty))
+groups=[]
+for g,t in enumerate(selected):
+ paths=[]
+ for j,(score,m) in enumerate(candidates[t]):
+  p=d/f'seed_{g}_{j}.png';Image.fromarray(m.astype('uint8')*255).save(p);paths.append(str(p))
+ groups.append(dict(seed=t,boxes=paths))
+(d/'seed.json').write_text(json.dumps(dict(cfg,groups=groups,out=str(d),frames=rows)))
 (d/'focus.json').write_text(json.dumps(dict(frame=seed,motion='SURFACE')))
-(d/'decisions.jsonl').write_text(json.dumps(dict(qwen_called=False,policy='SAM2 automatic proposals and RAFT activity',qualities=quality,seed=seed,objects=len(paths)))+'\n')
+(d/'decisions.jsonl').write_text(json.dumps(dict(qwen_called=False,policy='multi-anchor SAM2 and RAFT',qualities=quality,seeds=selected))+'\n')

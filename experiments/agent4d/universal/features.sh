@@ -16,4 +16,5 @@ pid=$!
 "$envs/sam2/bin/python" select_masks.py "$out" >"$out/discovery.log" 2>&1
 "$envs/sam2/bin/python" track.py "$out/seed.json" >"$out/track.log" 2>&1
 wait "$pid"
+"$envs/agent4d/bin/python" fuse.py "$out" >"$out/fuse.log" 2>&1
 touch "$out/features.ready"
