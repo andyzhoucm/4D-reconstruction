@@ -42,6 +42,8 @@ def estimate(i,src,z):
   near=cv2.dilate(r.astype('uint8'),ellipse)>0
   smooth=cv2.blur((z*r).astype('f'),(13,13))/np.maximum(.001,cv2.blur(r.astype('f'),(13,13)))
   support=np.abs(z-smooth)<.035*np.maximum(.001,z)
+  if not active[len(candidates)]:
+   candidates.append(np.zeros_like(r));continue
   candidate=r|((v>=2)&near)|((v>=1)&close&support)
   _,lab,stat,_=cv2.connectedComponentsWithStats(candidate.astype('uint8'))
   accepted=stat[:,4]>=max(4,int(.0004*r.sum()));accepted[0]=False
@@ -86,6 +88,7 @@ if __name__=='__main__':
  depth_files=sorted((d/'depth').glob('*.npy'))
  assert len(depth_files)==len(rows)
  reference=float(np.median([np.median(np.load(f,mmap_mode='r')[::12,::12]) for f in depth_files]))
+ active=read(d/"activity.json")["keep"]
  centers=filtered_centers(read(d/'fusion.json')['centers'])
  (d/'mesh').mkdir()
  write(d/'camera.json',dict(reference=reference,centers=centers.tolist(),working_resolution=[640,480],thickness='silhouette distance'))
