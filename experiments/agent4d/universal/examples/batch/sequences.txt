@@ -1,0 +1,6 @@
+0055_book_open_3
+0056_box_open_6
+0075_ruler_in_box_rotate_1
+0077_rag_cover_juice_1
+0082_cut_orange_1
+0092_plasticine_swing_2

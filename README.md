@@ -1,5 +1,7 @@
 # 4D reconstruction
 
+**[Current universal pipeline and handoff](experiments/agent4d/universal/HANDOFF.md)**
+
 **[Agent4D take04 - 13 scenes and full-sequence diagnostics](experiments/agent4d/take04/)**
 
 **[Agent4D Common01 三段完整序列与离线回放](experiments/agent4d/common01/)**
