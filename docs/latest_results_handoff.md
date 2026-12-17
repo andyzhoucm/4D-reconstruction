@@ -1,10 +1,15 @@
 # Agent4D latest result handoff
 
-Authoritative full results remain on the server at `/root/agent4d_results/03_scene_composition/take03/common01/`. Large videos, inputs, meshes and caches are intentionally excluded from GitHub.
+[Current take04 index](../experiments/agent4d/take04/) | [Next agent instructions](../experiments/agent4d/take04/HANDOFF.md)
+
+## Historical take03 reference
+
+
+Historical take03 full results remain on the server at `/root/agent4d_results/03_scene_composition/take03/common01/`. Large videos, inputs, meshes and caches are intentionally excluded from GitHub.
 
 Server working-tree commit used for these results: `2062ddbfc3f78a0da166f0fad98494e490ea8f5e`.
 
-## Full videos
+### Full videos
 
 | scene | frames | fps | sha256 |
 |---|---:|---:|---|
@@ -14,4 +19,4 @@ Server working-tree commit used for these results: `2062ddbfc3f78a0da166f0fad984
 
 These are the complete `take03/common01` outputs. `seams01/shuffle.mp4` is only a diagnostic clip and must not be used as the result.
 
-Next experiments must create `take04` and preserve `take03`. Priority issues are block depth/order, cup early-frame rigid lock, reflective right card and gripper mask gaps. Pouring-drink is deferred.
+Keep take03 read-only. Use a fresh subdirectory under take04 for future experiments. Drink pouring remains deferred.

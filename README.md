@@ -1,5 +1,7 @@
 # 4D reconstruction
 
+**[Agent4D take04 - 13 scenes and full-sequence diagnostics](experiments/agent4d/take04/)**
+
 **[Agent4D Common01 三段完整序列与离线回放](experiments/agent4d/common01/)**
 
 **[GPU 服务器部署与排错](docs/server.md)** · [CV 与多模态语言 Agent 交接](docs/handoff.md)
