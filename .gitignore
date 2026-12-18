@@ -14,3 +14,12 @@ __pycache__/
 *.log
 *.pem
 *.key
+
+# Runtime-only products
+.ruff_cache/
+*.so
+*.mp4
+*.npz
+*.npy
+*.pt
+*.pth

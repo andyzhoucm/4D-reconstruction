@@ -1,77 +1,117 @@
-# 4D reconstruction
+# Agent4D 多物体 4D 重建
 
-**[Current universal pipeline and handoff](experiments/agent4d/universal/HANDOFF.md)**
+给定一段完整的 RGB 序列、一句场景描述和一份有序的建模清单，Agent4D 生成按时间变化的物体网格、材质、位姿、物体间碰撞报告和多视角视频。当前入口是 [run.py](experiments/agent4d/universal/pipeline/run.py)。模型权重、原始序列、密钥和输出视频存放在仓库外。
 
-**[Agent4D take04 - 13 scenes and full-sequence diagnostics](experiments/agent4d/take04/)**
+## 先看结果
 
-**[Agent4D Common01 三段完整序列与离线回放](experiments/agent4d/common01/)**
+服务器上经人工挑选的 24 条展示视频位于 `/root/agent4d_results/03_scene_composition/take04/success_plj8y_ox/`。其中 23 条取自 `all_local_w2WjXI`，0087 取自 `feedback_ipmyUa`。前一批复用了部分历史网格、位姿和材质。这组视频记录了人工选择的版本，不能据此计算全数据集成功率或认定物理验收全部通过。
 
-**[GPU 服务器部署与排错](docs/server.md)** · [CV 与多模态语言 Agent 交接](docs/handoff.md)
-
-**[Agent4D 中文运行手册与服务器 Codex 任务](docs/agent4d.md)** · [配置](agent/config.json) · [控制器](agent/controller.py)
-
-在仓库根目录执行 `python -m pip install -r requirements-agent.txt`，再运行 `python -m agent demo --out runs/demo01`。该命令只跑合成工具回放。真实数据从 `select`、`rank`、`run` 分阶段接入。模型权重和跟踪 mask 需另外准备。
-
-## V6 单帧 7DoF 重组
-
-V6 接收已在同一相机坐标系中的 HAT4D / SAM3D 网格和每个对象的可见 mask。
-固定参考物体，对其余物体联合优化平移、轴角旋转和对数尺度。仓库不包含上游分割、单物体重建、HAT 原始训练目标或视频跟踪。
-[旧版 V5 与实验记录](docs/hat4d_blender7dof.md) 保留供对照。两个入口使用不同的配置和输出目录。
-
-## 环境
-
-建议 Linux、Python 3.11、NVIDIA GPU。以下是 CUDA 12.4 的安装示例，要求驱动兼容、系统已有 git、C++ 编译器、匹配的 CUDA Toolkit（含 nvcc）。已有可用的 CUDA PyTorch 环境可跳过安装 torch。Blender 4.x 使用自带 Python，无需向其中安装 torch。
+[清单](docs/accepted.json) 记录文件名、来源、帧数和 SHA-256。已持有视频时，在仓库根目录执行以下命令即可离线核验。只需 Python 3 和 ffprobe。
 
 ```bash
-cd /root/projects/4D-reconstruction
-git pull --ff-only origin main
-conda create -n sim3 python=3.11 -y
-conda activate sim3
-python -m pip install -U pip setuptools wheel
-python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
-python -m pip install -r requirements-sim3.txt
-nvcc --version
-python -m pip install --no-build-isolation git+https://github.com/NVlabs/nvdiffrast.git
-python -c 'import torch, open3d, nvdiffrast.torch; print(torch.version.cuda); assert torch.cuda.is_available()'
-python -m unittest discover -s tests -v
+APP=experiments/agent4d/universal/pipeline/run.py
+TAKE=/root/agent4d_results/03_scene_composition/take04
+python "$APP" verify "$TAKE/success_plj8y_ox"
 ```
 
-## 运行 frame 13
+## 设计思路
 
-所有命令在仓库根目录执行。把 BLENDER 设为服务器上 Blender 可执行文件的实际路径。优化和验收要用同一份配置、同一批输入。每次重跑会覆盖对应输出目录的结果，请先保留需要的旧结果。
+单目视频直接提供的是可见区域的像素、轮廓和运动。绝对尺度、背面纹理、遮挡后的运动和接触关系仍有歧义。系统把语义决策和数值估计分开，让每一步都能用原始观测检查。
+
+| 阶段 | 输入和操作 | 关键产物 |
+| --- | --- | --- |
+| 完整性检查 | 对照外部给定的总帧数，检查从 0 开始的连续编号，保存原始帧哈希与缩放、补边信息 | `raw/<id>/full.ready`、`trial/input_hashes.json` |
+| 发现候选 | RAFT 估计双向光流，MoGe 估计相对深度，SAM2 在多个关键帧提出掩码并向前、向后传播，按时序重叠合并 | `tracks.json`、`flow/`、`depth/` |
+| 语义绑定 | Qwen4-Max 阅读场景、对象清单、原片和候选轨迹图，只选择预定义的工具 ID。检查数量、重复和相互覆盖，必要时扩大候选集合。未找到主体时记录失败 | `bank_routes.json`、`subject.json`、`motion.json` |
+| 重建几何 | 按可见面积、内部支持和时间差选择锚帧，SAM 3D Objects 生成网格和高斯表示，利用相机对应关系对齐。Qwen 比较多个视角选择模板，降面时检查表面距离 | `assets/`、`inference.json` |
+| 时序拟合 | CV 提供轮廓、光流、深度和法线约束。每个物体估计旋转、平移与尺度，尽量维持刚体尺度。小型 MLP 学习时序残差，并在留出观测上逐维比较预测误差，证据不足时退回插值和平滑 | `observed.npz`、`object*.npz`、`scene.json` |
+| 组合与外观 | 利用相对深度、接触和遮挡关系组合物体。用可见性和视角给纹理供体打分，保留低置信度区域的网格先验，降低遮挡物和反光污染 | `atlas.npz`、`atlas.json` |
+| 验证与复核 | Blender 对真实三角网格做逐帧及自适应子步 BVH 检查，另测投影误差、静止漂移和支撑间隙。渲染后校验视频帧数，Qwen 再对原片与重建图选择复核标签 | `blender.json`、`checks.json`、`verification.json`、`review_*.json` |
+
+[时序拟合](experiments/agent4d/universal/volume/sequence_fit.py) 与 [MLP](experiments/agent4d/universal/volume/repair_plan.py) 共享可观测帧。MLP 隐层宽度为 32 和 24，按有效观测次序每五个留出一个。视频编号只用于定位文件。Qwen 的返回值经过校验，不执行模型生成的代码。提示词和图片共同决定缓存键，已有有效决策可复用。
+
+## 服务器环境
+
+在 Linux、NVIDIA CUDA 环境运行。需要 Bash、g++、flock、timeout、FFmpeg、ffprobe、Blender 和三个 Python 环境。基础部署参考 [服务器说明](docs/server.md)。以下命令假定模型和环境已经安装，安装 Python 依赖本身不会下载模型。
+
+| 环境 | 用途 |
+| --- | --- |
+| `agent4d` | Python 3.10 以上、NumPy、SciPy、OpenCV、Pillow，负责主流程 |
+| `sam2` | CUDA 版 PyTorch、torchvision、SAM2，负责掩码和 RAFT |
+| `sam3d-objects` | SAM 3D Objects、MoGe、Open3D 和相应 CUDA 依赖，负责深度、网格生成和简化 |
 
 ```bash
-export BLENDER=blender
-M=experiments/shuffle_keyframe13/sim3_gpu.json
-OUT=experiments/shuffle_keyframe13/combination/gpu_v6
-
-# 先跑 3 步，首次编译 CUDA 扩展和建距离场需要额外时间
-python scripts/optimize_sim3.py --manifest "$M" --smoke &&
-"$BLENDER" -b --factory-startup --python-exit-code 1 --python scripts/validate_sim3.py -- --manifest "$M" --smoke
-
-# 完整优化 + 独立验收
-python scripts/optimize_sim3.py --manifest "$M" &&
-"$BLENDER" -b --factory-startup --python-exit-code 1 --python scripts/validate_sim3.py -- --manifest "$M"
+export ENVS=/usr/local/miniconda3/envs
+export AGENT4D_DATA=/root/agent4d_data
+export AGENT4D_CONFIG=/root/projects/4D-reconstruction/runs/server.json
+export BLENDER_BIN="$AGENT4D_DATA/blender/blender-4.5.18-linux-x64/blender"
+export AGENT_MODEL=qwen4-max
+P="$ENVS/agent4d/bin/python"
+APP=experiments/agent4d/universal/pipeline/run.py
+TAKE=/root/agent4d_results/03_scene_composition/take04
+# 已部署服务器通过私有环境文件提供 AGENT_ENDPOINT 和 AGENT_API_KEY
+source "$AGENT4D_DATA/scripts/env.sh"
 ```
 
-短跑写入 gpu_v6_smoke，永远不会被记为通过。正式验收失败会保留报告和场景并返回非零退出码。单独运行以下命令可查看候选场景（沿用仓库示例的 640×480 相机，Workbench 需要可用的图形环境）。
+在其他机器上自行注入兼容 Chat Completions 的 HTTPS 端点 `AGENT_ENDPOINT` 和 `AGENT_API_KEY`。不要将凭据写入清单或提交到 Git。在线决策会向配置的服务发送抽样画面。设置 `AGENT4D_OFFLINE=1` 可禁止新的 Qwen 请求，缺少缓存时相应步骤可能失败。模型权重也需提前缓存。
+
+`AGENT4D_CONFIG` 是本地 JSON，至少包含 `sam_repo`（SAM 3D Objects 仓库绝对路径）和 `pipeline`（其模型 pipeline 配置绝对路径）。SAM2 默认读取 `$AGENT4D_DATA/checkpoints/sam2/sam2.1_hiera_large.pt`。MoGe 从 `$AGENT4D_DATA/cache/huggingface/hub/models--Ruicheng--moge-vitl/snapshots/*/model.pt` 读取，RAFT 和 DINOv2 使用 Torch 缓存。可用 `SAM3D_PYTHON` 指定独立解释器。
+
+## 从完整序列运行
+
+1. 准备逐帧 PNG 或 JPEG。编号从 0 连续递增，目录只放一个序列。原片为 12 fps 时可用下面的命令无抽帧解码。输出固定 12 fps，其他帧率会改变播放时长。
 
 ```bash
-"$BLENDER" -b "$OUT/optimized_scene.blend" --python-exit-code 1 --python scripts/render_hat4d_blender7dof.py -- --manifest "$M" --output "$OUT/preview.png"
+mkdir -p runs/input/rgb
+ffmpeg -n -i input.mp4 -map 0:v:0 -fps_mode passthrough -start_number 0 runs/input/rgb/%06d.png
+ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames input.mp4
 ```
 
-## 如何判断效果
+2. 新建 `runs/input/manifest.json`。将示例中的 120 改成原片实际总帧数。相对路径以清单所在目录为基准。每个四位 ID 唯一。完整列出需要建模的主体及独立部件，省略手、操作人员、背景和普通夹具。切割任务把刀也列入清单。检查程序能检测缺帧，不能判断用户填写的总帧数是否对应未经裁剪的原片。
 
-- 先看 initial_*.png 和 final_*.png，与源 mask 逐物体比较。candidate.json 包含初始/最终可见 mask IoU、每阶段损失、初始轮廓梯度范数、准备时间和优化时间。若初始投影上下颠倒、位置偏离或梯度持续为零，先核对坐标系、内参、遮挡和裁剪范围。
-- optimized_meshes.npz 为相机系下的完整变换后网格。Blender 从这些顶点重建 optimized_scene.blend，并校验它们与报告中的变换一致。只有 optimization_report.json 的 accepted 为 true 才代表通过。查看 triangle_overlap_pairs、contacts、sampled_depth_over_D 和 unchecked_interiors 定位失败原因。
-- 默认所有物体对必须零三角形相交。每个物体的可见 mask IoU 至少 0.60，下降不超过 0.03。指定接触的局部平均距离须落入容差，采样穿透深度不超过 0.001D。D 为首个可移动物体初始包围盒对角线。阈值与损失权重均为起始配置，尚未根据本案例实测调优。
-- 最终检查用原始分辨率网格 BVH 和独立采样的多方向射线奇偶测试。采样不能保证发现所有内部穿透。开放网格用无符号距离减一个网格间距作薄壳近似，允许优化和预览，但内部无法可靠验收，故拒绝通过。请修补输入网格后重跑。闭合也不保证无自交，薄片结构需检查距离场分辨率。
+```json
+[
+  {
+    "id": "0001",
+    "frames": "rgb",
+    "count": 120,
+    "scene": "夹具抬起覆盖物，露出下方的小物体。",
+    "targets": ["白色覆盖物", "被遮挡的绿色物体"]
+  }
+]
+```
 
-## 修改配置
+3. 校验后启动。每次自动创建新的 `run_*` 子目录，首行输出路径。脚本编译三个 C++ 渲染库，按序列隔离日志和工作文件。CPU 工作可并行，共用锁的 GPU 阶段串行。跨批次可指定同一个 `AGENT4D_GPU_LOCK` 文件。
 
-复制 [sim3_gpu.json](experiments/shuffle_keyframe13/sim3_gpu.json)，修改 output_dir 避免覆盖。root 相对当前工作目录。每个 NPZ 需要 N×3 顶点和 M×3 零起始三角形索引。坐标为右、下、前，针孔相机主点居中，focal 为像素焦距，也可用水平 fov_deg。mask 为同尺寸黑底白前景，包含遮挡后的可见部分。所有物体共用深度缓冲。
+```bash
+"$P" "$APP" check runs/input/manifest.json
+nohup "$P" -u "$APP" run runs/input/manifest.json --parent "$TAKE" --workers 2 >runs/batch.log 2>&1 </dev/null &
+head -1 runs/batch.log
+```
 
-- gpu.stages 每行为分辨率比例、Adam 步数、每物体采样数、学习率。每阶段保留同分辨率下损失最小的候选。显存不足先降图像分辨率。gpu.resolution 为距离场每轴采样数，内存随其立方增长。网格内容和分辨率相同时复用同级 sdf_cache。
-- 联合损失包括可微抗锯齿轮廓的 soft IoU、双向距离场穿透罚项、局部接触误差、相对初值的正则项。固定采样点随物体变换，查询时逆变换到目标局部坐标并按尺度还原距离。超出距离场范围时用边界值加到边界的距离近似。权重在 gpu.weights 中。HAT 提供初始姿态，未调用原始 HAT 损失。尺度与深度仍可能存在歧义。
-- contacts 每项指定 a、b、target、tolerance（场景单位）、samples 和 fraction（取距离最近的比例）。示例无指尖标注，默认只取夹爪最近的 0.5% 采样点，可能选错部位。若需约束两个指尖，分别写两条接触项，各自用 faces_a 指定原始 a 网格的局部三角形编号数组。每条接触均独立验收。
-- 可选 warm_start_json 指向上一帧已通过的 optimization_report.json。params 是相对各自 HAT 初值的增量，顺序为平移 xyz、轴角 xyz（弧度）、log scale，旋转中心为初始顶点均值。仅适合物体 ID 与基准姿态连续的帧。旧 V5 报告回退到 trace 最后一项。
+初次重建视频放在 `run_*/videos/`。每条视频包含原片及固定相机下的正、后、左、上、右、前斜、下、后斜视角，3×3 排列，1920×1440，无文字和指标。第一轮保留诊断视频。一个序列失败不会阻止其他序列继续，查看 `diagnostics/*_error.json` 和 `cases/<name>/logs/`。
+
+## 对已有结果复核
+
+已有兼容批次须保留完整的 `raw/`、`cases/`、`inputs.json`、原始 trial 路径和模型缓存。单独的 MP4 不含三维轨迹。选择需要复核的 ID，以下为命令示例。
+
+```bash
+BASE="$TAKE/all_local_w2WjXI"
+nohup "$P" -u "$APP" refit "$BASE" 0087 0091 --parent "$TAKE" --workers 2 >runs/refit.log 2>&1 </dev/null &
+```
+
+[复核路由](experiments/agent4d/universal/volume/audit_route.py) 展示跨时间的原片、正视和斜视证据。Qwen 在对象重绑定、成组转移、揭盖、轴向伸缩、容器相对运动、铰接、接触和自由运动工具中选择。数值处理集中在 [reconcile.py](experiments/agent4d/universal/volume/reconcile.py) 和 [门控脚本](experiments/agent4d/universal/pipeline/gate.py)。
+
+- 遮挡会让背景进入掩码。先核对对象身份和连通区域，再估计运动。多个相似主体可用独立的颜色选择和一对一匹配恢复身份。
+- 固定相机避免跟拍抵消真实行程。判断静止与支撑时考虑抬起区间，避免在所有帧强制共面或锁定姿态。
+- 若新轨迹穿入外壳，降低相对位姿修正量后复验。多主体穿插可进入双向光流恢复分支。全流程保留首轮证据和候选版本。
+
+优先看 `refit_*/review/`，配套报告位于 `diagnostics/`。该目录只收录有对应视觉复核且未检出物体间碰撞的候选。仍须检查拓扑告警、纹理、遮挡顺序、静止漂移和接触。BVH 是离散几何检查，无法证明连续时间内完全无穿透，也不能验证摩擦、重力或支撑是否正确。透明物体、薄层翻转、形变与不可见表面仍是主要限制。
+
+## 开发与历史
+
+```bash
+"$P" -m unittest discover -s tests
+```
+
+当前多物体代码位于 [universal](experiments/agent4d/universal/)。旧的逐场景试验、短片脚本和被替代的批处理入口已从主分支移除，历史可在 Git 提交 `65dcd34` 查阅。独立的单帧配准工具、基础 Agent 与部署脚本保留在原目录，不参与上述批处理。

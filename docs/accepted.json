@@ -1,0 +1,146 @@
+[
+  {
+    "file": "0004_brick_fall_1.mp4",
+    "source": "all_local",
+    "frames": 32,
+    "sha256": "b21d6b50a96a1e4f638a75d8f92c83162d52b41a8bd42d7f532052522477b85a"
+  },
+  {
+    "file": "0005_brick_fall_2.mp4",
+    "source": "all_local",
+    "frames": 32,
+    "sha256": "c3804543b823b13bbec4e85f6f8cb17a67adcd23ed34b24e0790d31cacec356c"
+  },
+  {
+    "file": "0014_press_ball_1.mp4",
+    "source": "all_local",
+    "frames": 32,
+    "sha256": "f42690de31cc72e54c9fce7dee5c98e3b10f5ca2fcdc17b7917c11164520bb70"
+  },
+  {
+    "file": "0016_press_toy_1.mp4",
+    "source": "all_local",
+    "frames": 32,
+    "sha256": "caf856e7076f2c9ecc8840cc75cf16d2ac2c6cc630f52812b2d80708d5020c64"
+  },
+  {
+    "file": "0025_pile_bricks_2.mp4",
+    "source": "all_local",
+    "frames": 352,
+    "sha256": "6db22d9402c3210d9eed7d4908c310d9da0ee8445540230a201b2c885b2dece1"
+  },
+  {
+    "file": "0040_three_cups_change_position.mp4",
+    "source": "all_local",
+    "frames": 466,
+    "sha256": "46585c5c5484ac40cd7b3f75014396baccfc5339c571ea086da316ecf077f2ec"
+  },
+  {
+    "file": "0047_paper_cups_turn_back.mp4",
+    "source": "all_local",
+    "frames": 290,
+    "sha256": "98efe308c1ce5f41a2f018f5b84285d4f1d5cb5f8d6af2c0b9f60d795c0d1754"
+  },
+  {
+    "file": "0048_paper_cup_turn_back.mp4",
+    "source": "all_local",
+    "frames": 96,
+    "sha256": "c95364a7d4e222308909ee98db2013f82323c15ec0f7be4592da108fe9abc59a"
+  },
+  {
+    "file": "0049_paper_cup_turn_back_front.mp4",
+    "source": "all_local",
+    "frames": 374,
+    "sha256": "86ea5c9ea36cc000d7d223d3835aabd50f616471ce55d9a9a7e77347067086dc"
+  },
+  {
+    "file": "0052_box_open_5.mp4",
+    "source": "all_local",
+    "frames": 129,
+    "sha256": "51066835290cfc48e2d4051713789ec28e24fd76088cd873c39f2e86ae7e263e"
+  },
+  {
+    "file": "0054_book_open_2.mp4",
+    "source": "all_local",
+    "frames": 357,
+    "sha256": "492c7e92e4cff46737c278af9e95ed30f8ed937005d7caec36f41736b47fd7d1"
+  },
+  {
+    "file": "0055_book_open_3.mp4",
+    "source": "all_local",
+    "frames": 456,
+    "sha256": "05a9cf6c5bef4c6beb1ba5f4b82e329e14ef5c43e847ae48e53cf32bc9382b0e"
+  },
+  {
+    "file": "0056_box_open_6.mp4",
+    "source": "all_local",
+    "frames": 317,
+    "sha256": "0b23b187b29fb8156650f9e336040830088d71a340a71330e48defdcfc7efc75"
+  },
+  {
+    "file": "0060_box_open_17.mp4",
+    "source": "all_local",
+    "frames": 189,
+    "sha256": "0e343f534a8439ab49b1048311b56db7e43005e72146b932f988ea923ee746a8"
+  },
+  {
+    "file": "0065_box_open_21.mp4",
+    "source": "all_local",
+    "frames": 359,
+    "sha256": "bb124aad9160050401379686952471bdd18727ad2ef697fbfbc88167aa1a98b8"
+  },
+  {
+    "file": "0073_box_in_box_rotate_1.mp4",
+    "source": "all_local",
+    "frames": 240,
+    "sha256": "28d774e60930e5fc61bcb32647429481d5a7d23dc2d634ebebd68ac23991fd25"
+  },
+  {
+    "file": "0076_tissue_in_box_rotate_1.mp4",
+    "source": "all_local",
+    "frames": 217,
+    "sha256": "79cb5b8218859b94f6d5c72a4ba801bdb32034b1aaee7527ba3fcd5de7b23818"
+  },
+  {
+    "file": "0084_put_block_in_box_1.mp4",
+    "source": "all_local",
+    "frames": 141,
+    "sha256": "268e61741b88568fa9cf4364f526477af830281d42c7c6f9b1557f7998be2ab5"
+  },
+  {
+    "file": "0087_cut_banana_2.mp4",
+    "source": "feedback",
+    "frames": 192,
+    "sha256": "cb5a1c7a76fe2d02106831179f4681f2bee23be89c1426511320521b4d74c487"
+  },
+  {
+    "file": "0089_orange_swing_1.mp4",
+    "source": "all_local",
+    "frames": 215,
+    "sha256": "41c20af7f1caa1b902bb6088b95fc6b86b7e53cdc3726e6a90a58c90720fa4ef"
+  },
+  {
+    "file": "0092_plasticine_swing_2.mp4",
+    "source": "all_local",
+    "frames": 206,
+    "sha256": "47ec34a5237503ef65ef8245422b69fdc3d66c4e5c3138f94ec9dd0f0139ba63"
+  },
+  {
+    "file": "0093_glue_swing_1.mp4",
+    "source": "all_local",
+    "frames": 213,
+    "sha256": "c5e043ec7caea9eebb219d4dc6b826e196a6c6d2ac318ffdf714d6f658b41cf9"
+  },
+  {
+    "file": "0096_pliers_smash_plasticine_2.mp4",
+    "source": "all_local",
+    "frames": 170,
+    "sha256": "da6e994f98ef08f82dce9fc6c8e2aa6792a8ba385be4f40f420aa12f417a5b15"
+  },
+  {
+    "file": "0109_box_with_match_turn_1.mp4",
+    "source": "all_local",
+    "frames": 163,
+    "sha256": "b8bdd80089b0ca5f00e0dc270d8b474a5226f609a0b82e40c38aaa5bd7df7013"
+  }
+]
